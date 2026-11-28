@@ -1,0 +1,42 @@
+{
+	"name": "todo-list",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"scripts": {
+		"sass:dev": "sass --watch scss/main.scss:src/style.css",
+		"sass:build": "sass --no-source-map --style=compressed scss/main.scss:src/style.css",
+		"vite:dev": "vite",
+		"vite:build": "npm run check && vite build",
+		"type-check": "vue-tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+		"lint": "eslint . --max-warnings 0",
+		"lint:fix": "eslint . --fix",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"check": "npm run type-check && npm run lint && npm run format:check",
+		"build": "sass --no-source-map --style=compressed scss/main.scss:src/style.css && npm run check && vite build",
+		"preview": "vite preview"
+	},
+	"dependencies": {
+		"pinia": "^4.1.0",
+		"pinia-plugin-persistedstate": "^4.7.1",
+		"sass": "^1.107.1",
+		"vue": "^3.5.44",
+		"vue-router": "^4.6.4"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@types/node": "^26.6.11",
+		"@vitejs/plugin-vue": "^6.0.10",
+		"@vue/eslint-config-typescript": "^14.9.0",
+		"@vue/tsconfig": "^0.9.1",
+		"eslint": "^10.16.0",
+		"eslint-config-prettier": "^10.1.9",
+		"eslint-plugin-vue": "^10.12.1",
+		"globals": "^17.14.0",
+		"prettier": "^3.10.1",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.5",
+		"vue-tsc": "^3.3.14"
+	}
+}
